@@ -100,5 +100,5 @@
 | Problem | Reason for Revisiting | Re-solved Independently? |
 |---|---|---|
 | Two Sum | Practise implementing the Hash Map approach without referring to notes | Yes |
-| Valid Anagram | Submitted the O(n log n) sorting version; code the O(n) frequency-array version too | No |
+| Valid Anagram | Submitted the O(n log n) sorting version; code the O(n) frequency-array version too | Yes |
 | Group Anagrams | Needed the solution; retype the dict version from memory and submit | No |
