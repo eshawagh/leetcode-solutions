@@ -13,7 +13,8 @@
 | 09 Dec 2026 | Two Sum (LeetCode 1) | Easy | Hash Map (also Sorting + Two Pointers) | Completed |
 | 10 Dec 2026 | Contains Duplicate (LeetCode 217) | Easy | Hash Set | Completed |
 | 14 Dec 2026 | Valid Anagram (LeetCode 242) | Easy | Sorting (canonical form); Frequency Array to implement | Completed |
-| 14 Dec 2026 | Group Anagrams (LeetCode 49) | Medium | Hash Map with canonical key | Revisit |
+| 14 Dec 2026 | Group Anagrams (LeetCode 49) | Medium | Hash Map with canonical key | Completed |
+| 17 Dec 2026 | Top K Frequent Elements (LeetCode 347) | Medium | Hash Map frequency count + Sort / Bucket | Revisit |
 
 ---
 
@@ -31,8 +32,10 @@
 | Group Anagrams | Brute Force: list of groups, compare with each group's first word (my own attempt: 113/130 passed, **TLE**) | O(n² · k log k) | O(n · k) |
 | Group Anagrams | Hash Map, key = sorted word | O(n · k log k) | O(n · k) |
 | Group Anagrams | Hash Map, key = tuple of 26 letter counts | O(n · k) | O(n · k) |
+| Top K Frequent | Hash Map count + sort by frequency, take first k | O(n log n) | O(n) |
+| Top K Frequent | Hash Map count + bucket sort (index = frequency) | O(n) | O(n) |
 
-*n = number of words, k = longest word length.*
+*n = number of words (or elements), k = longest word length (Group Anagrams).*
 
 ---
 
@@ -44,8 +47,9 @@
 | Two Sum | Hash Map (complement) | Look up `target - x`, then store `x` |
 | Valid Anagram | Sorting / Frequency Array | Anagrams share one canonical form (sorted letters). Faster: count letters with index `ord(c) - ord('a')`. Early exit if lengths differ |
 | Group Anagrams | Hash Map with canonical key | Anagrams share a label (sorted letters), so use a dict to jump straight to the group instead of searching all groups |
+| Top K Frequent | Hash Map count, then sort or bucket | Frequency can't exceed n, so make buckets where index = frequency and read from the end. Returns later as Heap (pattern 19) |
 
-**Lesson from today:** If I'm searching through a list for every item, replace the search with a dict lookup.
+**Lesson from 14 Dec:** If I'm searching through a list for every item, replace the search with a dict lookup.
 
 ---
 
@@ -64,12 +68,12 @@
 | 217 | Contains Duplicate | Completed | Done |
 | 1 | Two Sum | Completed | Done |
 | 242 | Valid Anagram | Completed | Done (14 Dec) |
-| 49 | Group Anagrams | Revisit | 14 Dec, redo on Fri 18 |
-| 347 | Top K Frequent Elements | Pending | Tue 15 |
-| 238 | Product of Array Except Self | Pending | Tue 15 |
-| 128 | Longest Consecutive Sequence | Pending | Wed 16 |
-| 36 | Valid Sudoku | Pending | Wed 16 |
-| 659 | Encode and Decode Strings | Pending | Thu 17 |
+| 49 | Group Anagrams | Completed | Done 14 Dec, retype Fri 18 |
+| 347 | Top K Frequent Elements | Revisit | Done 17 Dec, retype Sat 19 |
+| 238 | Product of Array Except Self | Pending | Wed 17 (today) |
+| 128 | Longest Consecutive Sequence | Pending | Thu 18 |
+| 36 | Valid Sudoku | Pending | Thu 18 |
+| 659 | Encode and Decode Strings | Pending | Fri 19 |
 
 ---
 
@@ -82,8 +86,8 @@
 - **What I need to revise:** Dictionary lookups, complement logic, pointer movement, `ord(c) - ord('a')` mapping, and why a dict key must be a string or tuple (not a list).
 
 ### Week 2 (16–22 December)
-- **Problems solved:**
-- **Patterns learned:**
+- **Problems solved:** 1 so far (Top K Frequent)
+- **Patterns learned:** Frequency counting with dict, bucket sort by frequency.
 - **Biggest challenge:**
 - **What I need to revise:**
 
@@ -101,4 +105,5 @@
 |---|---|---|
 | Two Sum | Practise implementing the Hash Map approach without referring to notes | Yes |
 | Valid Anagram | Submitted the O(n log n) sorting version; code the O(n) frequency-array version too | Yes |
-| Group Anagrams | Needed the solution; retype the dict version from memory and submit | No |
+| Group Anagrams | Needed the solution; retype the dict version from memory and submit | Yes |
+| Top K Frequent | Needed the solution; retype count + sort + slice from memory, then try the bucket version | No |
